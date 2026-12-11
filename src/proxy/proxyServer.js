@@ -4,7 +4,7 @@ import { getCachedResponse, cacheResponse } from "../cache/cache.js";
 export const createProxyServer = async (origin = "") =>
   http.createServer(async (req, res) => {
     const parsedUrl = new URL(req.url, origin);
-    const params = parsedUrl.pathname;
+    const params = parsedUrl.pathname + parsedUrl.search;
     // console.log(parsedUrl.href);
 
     // modifying recieved headers
@@ -19,7 +19,7 @@ export const createProxyServer = async (origin = "") =>
         "Content-Type": "application/json",
         "X-Cache": "HIT",
       });
-      res.end(JSON.stringify(cached.data));
+      res.end(JSON.stringify({ data: cached.data }));
       return;
     }
 

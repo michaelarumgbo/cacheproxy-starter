@@ -26,6 +26,6 @@ export function cacheResponse(method, param, response) {
 
   cacheStore.set(key, {
     ...response,
-    exxpiresAt: Date.now() + TTL,
+    expiresAt: Date.now() + TTL,
   });
 }
